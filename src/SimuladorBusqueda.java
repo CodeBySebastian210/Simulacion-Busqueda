@@ -1,3 +1,6 @@
+
+import javax.swing.JOptionPane;
+
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -9,6 +12,7 @@
  * @author Lenovo
  */
 public class SimuladorBusqueda extends javax.swing.JFrame {
+    private int[] arreglo;
 
     /**
      * Creates new form SimuladorBusqueda
@@ -46,8 +50,18 @@ public class SimuladorBusqueda extends javax.swing.JFrame {
         jLabel2.setText("Clave a buscar:");
 
         btnCargar.setText("Cargar arreglo");
+        btnCargar.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                btnCargarActionPerformed(evt);
+            }
+        });
 
         btnLimpiar.setText("Limpiar");
+        btnLimpiar.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                btnLimpiarActionPerformed(evt);
+            }
+        });
 
         tablaArreglo.setModel(new javax.swing.table.DefaultTableModel(
             new Object [][] {
@@ -135,6 +149,55 @@ public class SimuladorBusqueda extends javax.swing.JFrame {
 
         pack();
     }// </editor-fold>//GEN-END:initComponents
+
+    private void btnCargarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnCargarActionPerformed
+        // TODO add your handling code here:
+        try {
+            String texto = txtArreglo.getText().trim();
+            if (texto.isEmpty()) {
+                JOptionPane.showMessageDialog(this, "Ingrese un arreglo separado por comas", "Error", JOptionPane.ERROR_MESSAGE);
+                return;
+            }
+
+            String[] partes = texto.split(",");
+            arreglo = new int[partes.length];
+
+            for (int i = 0; i < partes.length; i++) {
+                arreglo[i] = Integer.parseInt(partes[i].trim());
+            }
+
+            javax.swing.table.DefaultTableModel modelo = (javax.swing.table.DefaultTableModel) tablaArreglo.getModel();
+            modelo.setRowCount(0); 
+
+            for (int i = 0; i < arreglo.length; i++) {
+                modelo.addRow(new Object[]{i, arreglo[i]});
+            }
+
+            areaLog.append("Arreglo cargado: " + java.util.Arrays.toString(arreglo) + "\n");
+
+            btnSecuencial.setEnabled(true);
+            btnBinaria.setEnabled(true);
+
+        } catch (NumberFormatException ex) {
+            JOptionPane.showMessageDialog(this, "El arreglo debe contener solo números enteros separados por comas", "Error", JOptionPane.ERROR_MESSAGE);
+        }
+    }//GEN-LAST:event_btnCargarActionPerformed
+
+    private void btnLimpiarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnLimpiarActionPerformed
+        // TODO add your handling code here:
+        txtArreglo.setText("");
+        txtClave.setText("");
+        areaLog.setText("");
+        arreglo = null;
+
+        javax.swing.table.DefaultTableModel modelo = (javax.swing.table.DefaultTableModel) tablaArreglo.getModel();
+        modelo.setRowCount(0);
+
+        btnSecuencial.setEnabled(false);
+        btnBinaria.setEnabled(false);
+
+        areaLog.append("Datos limpiados.\n");
+    }//GEN-LAST:event_btnLimpiarActionPerformed
 
     /**
      * @param args the command line arguments
