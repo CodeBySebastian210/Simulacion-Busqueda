@@ -77,6 +77,11 @@ public class SimuladorBusqueda extends javax.swing.JFrame {
         jScrollPane1.setViewportView(tablaArreglo);
 
         btnSecuencial.setText("Búsqueda Secuencial");
+        btnSecuencial.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                btnSecuencialActionPerformed(evt);
+            }
+        });
 
         btnBinaria.setText("Búsqueda Binaria");
 
@@ -198,6 +203,48 @@ public class SimuladorBusqueda extends javax.swing.JFrame {
 
         areaLog.append("Datos limpiados.\n");
     }//GEN-LAST:event_btnLimpiarActionPerformed
+
+    private void btnSecuencialActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnSecuencialActionPerformed
+        // TODO add your handling code here:
+        try {
+            if (arreglo == null || arreglo.length == 0) {
+                JOptionPane.showMessageDialog(this, "Primero cargue un arreglo", "Error", JOptionPane.ERROR_MESSAGE);
+                return;
+            }
+
+            int clave = Integer.parseInt(txtClave.getText().trim());
+
+            tablaArreglo.clearSelection();
+
+            boolean encontrado = false;
+            int comparaciones = 0;
+
+            for (int i = 0; i < arreglo.length; i++) {
+                comparaciones++;
+                areaLog.append("Comparación " + comparaciones + ": " + arreglo[i] + " vs " + clave + "\n");
+
+                if (arreglo[i] == clave) {
+                    encontrado = true;
+
+                    tablaArreglo.setRowSelectionInterval(i, i);
+
+                    areaLog.append("✔ Clave " + clave + " encontrada en posición " + i + "\n");
+                    JOptionPane.showMessageDialog(this, "Clave " + clave + " encontrada en posición " + i, "Resultado", JOptionPane.INFORMATION_MESSAGE);
+                    break;
+                }
+            }
+
+            if (!encontrado) {
+                areaLog.append("❌ Clave " + clave + " no encontrada\n");
+                JOptionPane.showMessageDialog(this, "Clave " + clave + " no encontrada", "Resultado", JOptionPane.WARNING_MESSAGE);
+            }
+
+            areaLog.append("Total comparaciones: " + comparaciones + "\n\n");
+
+        } catch (NumberFormatException ex) {
+            JOptionPane.showMessageDialog(this, "Ingrese una clave numérica válida", "Error", JOptionPane.ERROR_MESSAGE);
+        }
+    }//GEN-LAST:event_btnSecuencialActionPerformed
 
     /**
      * @param args the command line arguments
