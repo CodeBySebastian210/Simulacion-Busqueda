@@ -84,6 +84,11 @@ public class SimuladorBusqueda extends javax.swing.JFrame {
         });
 
         btnBinaria.setText("Búsqueda Binaria");
+        btnBinaria.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                btnBinariaActionPerformed(evt);
+            }
+        });
 
         areaLog.setEditable(false);
         areaLog.setColumns(20);
@@ -245,6 +250,65 @@ public class SimuladorBusqueda extends javax.swing.JFrame {
             JOptionPane.showMessageDialog(this, "Ingrese una clave numérica válida", "Error", JOptionPane.ERROR_MESSAGE);
         }
     }//GEN-LAST:event_btnSecuencialActionPerformed
+
+    private void btnBinariaActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnBinariaActionPerformed
+        // TODO add your handling code here:
+        try {
+            if (arreglo == null || arreglo.length == 0) {
+                JOptionPane.showMessageDialog(this, "Primero cargue un arreglo", "Error", JOptionPane.ERROR_MESSAGE);
+                return;
+            }
+
+            int clave = Integer.parseInt(txtClave.getText().trim());
+
+            int[] arregloOrdenado = java.util.Arrays.copyOf(arreglo, arreglo.length);
+            java.util.Arrays.sort(arregloOrdenado);
+
+            javax.swing.table.DefaultTableModel modelo = (javax.swing.table.DefaultTableModel) tablaArreglo.getModel();
+            modelo.setRowCount(0);
+            for (int i = 0; i < arregloOrdenado.length; i++) {
+                modelo.addRow(new Object[]{i, arregloOrdenado[i]});
+            }
+
+            tablaArreglo.clearSelection();
+
+            boolean encontrado = false;
+            int comparaciones = 0;
+
+            int inicio = 0, fin = arregloOrdenado.length - 1;
+            while (inicio <= fin) {
+                int medio = (inicio + fin) / 2;
+                comparaciones++;
+                areaLog.append("Comparación " + comparaciones + ": clave " + clave + " vs medio " + arregloOrdenado[medio] + "\n");
+
+                if (arregloOrdenado[medio] == clave) {
+                    encontrado = true;
+
+                    tablaArreglo.setRowSelectionInterval(medio, medio);
+
+                    areaLog.append("✔ Clave " + clave + " encontrada en posición " + medio + "\n");
+                    JOptionPane.showMessageDialog(this, "Clave " + clave + " encontrada en posición " + medio, "Resultado", JOptionPane.INFORMATION_MESSAGE);
+                    break;
+                } else if (clave < arregloOrdenado[medio]) {
+                    areaLog.append("→ Clave menor, mover a la izquierda\n");
+                    fin = medio - 1;
+                } else {
+                    areaLog.append("→ Clave mayor, mover a la derecha\n");
+                    inicio = medio + 1;
+                }
+            }
+
+            if (!encontrado) {
+                areaLog.append("❌ Clave " + clave + " no encontrada\n");
+                JOptionPane.showMessageDialog(this, "Clave " + clave + " no encontrada", "Resultado", JOptionPane.WARNING_MESSAGE);
+            }
+
+            areaLog.append("Total comparaciones: " + comparaciones + "\n\n");
+
+        } catch (NumberFormatException ex) {
+            JOptionPane.showMessageDialog(this, "Ingrese una clave numérica válida", "Error", JOptionPane.ERROR_MESSAGE);
+        }
+    }//GEN-LAST:event_btnBinariaActionPerformed
 
     /**
      * @param args the command line arguments
